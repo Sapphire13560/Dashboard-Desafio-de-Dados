@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard de Logística e Atrasos</title>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -35,9 +34,24 @@ h1{
     text-align:center;
 }
 
+.cardgreen{
+    flex:1;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,.1);
+    text-align:center;
+}
+
 .card h2{
     margin:0;
-    color:red;
+    color:#F25050;
+    font-size:32px;
+}
+
+.cardgreen h2{
+    margin:0;
+    color:#5FD154;
     font-size:32px;
 }
 
@@ -95,7 +109,7 @@ th{
 
 <div class="kpis">
 
-    <div class="card">
+    <div class="cardgreen">
         <h2 id="total"></h2>
         <p>Total de Entregas</p>
     </div>
@@ -110,7 +124,7 @@ th{
         <p>% de Atraso</p>
     </div>
 
-    <div class="card">
+    <div class="cardgreen">
         <h2 id="noprazo"></h2>
         <p>No Prazo</p>
     </div>
@@ -148,7 +162,7 @@ th{
 
         <ul>
             <li>ViaCargo possui a maior taxa de atraso (75%).</li>
-            <li>7 das 10 entregas analisadas atrasaram.</li>
+            <li>7 das 10 entregas atrasaram.</li>
             <li>A entrega 306 apresentou o maior atraso (7 dias).</li>
             <li>Sudeste, Nordeste e Centro-Oeste tiveram 100% de atraso.</li>
         </ul>
@@ -183,7 +197,7 @@ th{
 
 <script>
 
-// Dados da atividade
+// dados tabela
 const entregas = [
     {id:301, transportadora:"RotaMax", regiao:"Sudeste", prazo:3, real:7},
     {id:302, transportadora:"ViaCargo", regiao:"Sul", prazo:5, real:5},
@@ -197,7 +211,7 @@ const entregas = [
     {id:310, transportadora:"ViaCargo", regiao:"Nordeste", prazo:4, real:8}
 ];
 
-// Calcula atraso e status
+// status entregas
 entregas.forEach(entrega => {
 
     entrega.atraso =
@@ -212,7 +226,6 @@ entregas.forEach(entrega => {
 
 });
 
-// Monta tabela automaticamente
 const tabela = document.getElementById("tabelaEntregas");
 
 entregas.forEach(entrega => {
@@ -233,7 +246,7 @@ entregas.forEach(entrega => {
 
 });
 
-// KPIs automáticos
+
 const total = entregas.length;
 
 const atrasadas = entregas.filter(
@@ -250,7 +263,7 @@ document.getElementById("atrasadas").textContent = atrasadas;
 document.getElementById("noprazo").textContent = noPrazo;
 document.getElementById("percentual").textContent = percentual + "%";
 
-// Gráfico por Região
+// grafico região
 new Chart(document.getElementById('regiao'),{
     type:'pie',
     data:{
@@ -261,7 +274,7 @@ new Chart(document.getElementById('regiao'),{
     }
 });
 
-// Gráfico por Transportadora
+// grafico transportadora
 new Chart(document.getElementById('transportadora'),{
     type:'bar',
     data:{
